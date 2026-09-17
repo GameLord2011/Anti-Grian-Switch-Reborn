@@ -14,10 +14,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Mixin(ClientLanguage.class)
-/**
- * Mixin to modify the translation storage varible.
- * @since 4.0.0
- */
 public class TranslationStorageMixin {
     private static final Logger LOGGER = LoggerFactory.getLogger("ags_reborn.TranslationStorageMixin");
 

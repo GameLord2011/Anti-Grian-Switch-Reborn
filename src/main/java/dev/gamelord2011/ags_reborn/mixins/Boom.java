@@ -12,12 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.lang.NullPointerException;
 
 @Mixin(FallingBlockRenderer.class)
-/**
- * Mixin to inject crash when AntiGrianSwitchReborn.enableFallingEntityBug == true && when a fallingBlockEntity is being rendered.
- * @see AntiGrianSwitchReborn
- * @since 1.0.0
- * @author GameLord2011
- */
 public class Boom {
 	@Inject(
         method = "Lnet/minecraft/client/renderer/entity/FallingBlockRenderer;submit(Lnet/minecraft/client/renderer/entity/state/FallingBlockRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
