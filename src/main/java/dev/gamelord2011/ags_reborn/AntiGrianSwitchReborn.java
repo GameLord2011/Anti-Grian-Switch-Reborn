@@ -40,9 +40,6 @@ public class AntiGrianSwitchReborn implements ClientModInitializer {
     public void onInitializeClient() {
         // register keybindings immediately using the runtime-random keys (generated at class load)
         Path configPath = FabricLoader.getInstance().getConfigDir().resolve("ags_reborn.json");
-        JsonObject config = new JsonObject();
-        config.addProperty("hold_ctrl", true);
-        config.addProperty("key", "g");
 
         controlHeld = true;
         key = "g";
