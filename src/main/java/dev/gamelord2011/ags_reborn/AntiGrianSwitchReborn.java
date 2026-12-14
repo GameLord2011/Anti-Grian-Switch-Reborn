@@ -33,7 +33,7 @@ public class AntiGrianSwitchReborn implements ClientModInitializer {
         enableFallingEntityBug ^= true;
         Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(
             Component.translatable(enableFallingEntityBug ? AgsLang.getRuntimeKeySwitchOn() : AgsLang.getRuntimeKeySwitchOff()) // The odds that anyone'll see this are slim, but still possible.
-                .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x9c2c2d))) // The color that Grian uses in his skin's shirt.
+                .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x9C2C2D))) // The color that Grian uses in his skin's shirt.
         );
     }
 
@@ -45,10 +45,8 @@ public class AntiGrianSwitchReborn implements ClientModInitializer {
         key = "g";
 
         if(Files.exists(configPath)) {
-            String c;
             try {
-                c = Files.readString(configPath);
-                JsonObject cfg = JsonParser.parseString(c).getAsJsonObject();
+                JsonObject cfg = JsonParser.parseString(Files.readString(configPath)).getAsJsonObject();
 
                 key = cfg.get("key").getAsString();
                 controlHeld = cfg.get("hold_ctrl").getAsBoolean();
@@ -76,11 +74,11 @@ public class AntiGrianSwitchReborn implements ClientModInitializer {
 
             ByteBuffer keebState = SDLKeyboard.SDL_GetKeyboardState();
 
-            boolean keyPressed = keebState.get(SDLKeyboard.SDL_GetScancodeFromName(key.toUpperCase())) != 0;
-            boolean ctrl = (keebState.get(SDLScancode.SDL_SCANCODE_LCTRL) | keebState.get(SDLScancode.SDL_SCANCODE_RCTRL)) != 0;
-
             if (controlHeld == true) {
-                if (keyPressed && ctrl) {
+                if (
+                        keebState.get(SDLKeyboard.SDL_GetScancodeFromName(key.substring(0, 1).toUpperCase())) != 0 &&
+                        (keebState.get(SDLScancode.SDL_SCANCODE_LCTRL) | keebState.get(SDLScancode.SDL_SCANCODE_RCTRL)) != 0
+                ) {
                     toggleBug();
                     ticks_since_last_pressed = 0;
                     countdown = true;
